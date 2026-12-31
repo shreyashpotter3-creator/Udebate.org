@@ -1766,5 +1766,31 @@
     });
   </script>
   
+  
+<script>
+  const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzmcp1IIK-26cgBgEjoass4tXuIJsD6_zbjR8NH3yGPtOgHPtvE5xhpiKHXwmK9S60-/exec';
+
+  async function loadApplicants() {
+    const tbody = document.getElementById('roster-body');
+    if (!tbody) return;
+
+    try {
+      const res = await fetch(SHEET_API_URL);
+      const { applicants = [] } = await res.json();
+
+      tbody.innerHTML = applicants.map(row => `
+        <tr>
+          <td>${row['Full Name'] || ''}</td>
+          <td>${row['Country & City'] || ''}</td>
+          <td>${row['School / University'] || ''}</td>
+        </tr>
+      `).join('');
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  loadApplicants();
+</script>
 </body>
 </html>
